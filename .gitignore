@@ -1,0 +1,27 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Vercel local state
+.vercel
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Logs & dependencies (if any tooling is run locally)
+*.log
+node_modules/
+dist/
+build/

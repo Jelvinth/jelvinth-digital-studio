@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" role="img" aria-label="Jelvinth Lakshmanan JL monogram">
+  <rect width="560" height="500" rx="56" fill="#131315"/>
+  <g transform="translate(43.5 44)">
+    <!-- Gold bars -->
+    <g fill="#c2a57e">
+      <polygon points="251,0 274,0 274,21 251,44"/>
+      <polygon points="198,187 221,164 221,291 198,314"/>
+      <polygon points="251,134 274,111 274,238 251,261"/>
+    </g>
+    <!-- White monogram -->
+    <g fill="#f5f4f2" fill-rule="evenodd">
+      <!-- Top J head -->
+      <path d="M79 0H221V65L143 143V78H79V0ZM102 23V55H166V118L198 86V23H102Z"/>
+      <!-- Interlocking diagonal + upper L + J curve -->
+      <path d="M329 0V249L188.6 378.1A110.5 110.5 0 0 1 0 300V255H78V300A32.5 32.5 0 0 0 143 300V186L329 0ZM23 278V300A87.5 87.5 0 0 0 172.4 361.9L306 238V56L166 196V300A55.5 55.5 0 0 1 55 300V278H23Z"/>
+      <!-- Lower L foot -->
+      <path d="M306 313L329 290V330H472V408H251V363L274 340V385H449V353H306V313Z"/>
+    </g>
+  </g>
+</svg>
