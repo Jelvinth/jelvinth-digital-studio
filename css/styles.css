@@ -2304,25 +2304,25 @@ h3 em {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  :root:not([data-motion="live"]) {
     scroll-behavior: auto;
   }
 
-  .intro-loader {
+  :root:not([data-motion="live"]) .intro-loader {
     display: none;
   }
 
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion="live"]) *,
+  :root:not([data-motion="live"]) *::before,
+  :root:not([data-motion="live"]) *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
 
-  .reveal,
-  .project-stage,
-  .js .reveal {
+  :root:not([data-motion="live"]) .reveal,
+  :root:not([data-motion="live"]) .project-stage,
+  :root:not([data-motion="live"]).js .reveal {
     opacity: 1;
     --reveal-y: 0px;
     --hover-y: 0px;

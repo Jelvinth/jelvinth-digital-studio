@@ -293,11 +293,11 @@
       motionBtn.textContent = value === "calm" ? "Motion: Calm" : "Motion: Live";
     }
   };
-  let savedMotion = prefersReducedMotion ? "calm" : "live";
+  let savedMotion = "live";
   try {
-    savedMotion = window.localStorage.getItem("jds_motion") || savedMotion;
+    savedMotion = window.localStorage.getItem("jds_motion") || "live";
   } catch (_) {
-    // Keep default based on prefers-reduced-motion
+    savedMotion = "live";
   }
   applyMotion(savedMotion);
   if (motionBtn) {
@@ -312,10 +312,14 @@
     });
   }
 
-  if (!prefersReducedMotion && heroStage) {
+  if (heroStage) {
     let scrollRaf = 0;
     const updateScrollRotation = () => {
       scrollRaf = 0;
+      if (document.documentElement.getAttribute("data-motion") === "calm") {
+        heroStage.style.setProperty("--scroll-rot", "0deg");
+        return;
+      }
       const progress = Math.min(window.scrollY / Math.max(window.innerHeight * 0.9, 1), 1.4);
       heroStage.style.setProperty("--scroll-rot", `${(progress * 28).toFixed(2)}deg`);
     };
