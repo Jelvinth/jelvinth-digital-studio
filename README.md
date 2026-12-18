@@ -12,7 +12,7 @@ jelvinth-digital-studio/
 ├── css/
 │   └── styles.css   # responsive styling and visual system (system fonts only)
 ├── js/
-│   └── main.js      # navigation, reveal effects, 3D monolith interaction and inquiry links
+│   └── main.js      # navigation, reveal effects, orbital studio preview, currency switcher and inquiry links
 ├── index.html       # page content and metadata
 ├── vercel.json      # Vercel routing and HTTP security/caching headers
 ├── README.md        # documentation

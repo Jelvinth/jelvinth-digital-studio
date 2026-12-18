@@ -32,6 +32,7 @@
     <nav id="primary-nav" class="nav">
       <a href="#philosophy">Approach</a>
       <a href="#work">Selected work</a>
+      <a href="#playground">Play</a>
       <a href="#services">Investment</a>
       <a class="nav-cta" href="#contact">Start a project <span>↗</span></a>
     </nav>
@@ -51,33 +52,51 @@
           <div class="hero-meta"><span>ARCHITECTURAL WEB DESIGN · 3D INTERACTION</span><span>01 — 05</span></div>
         </div>
 
-        <div class="hero-stage reveal" data-finish="obsidian" aria-label="Interactive 3D architectural studio monolith">
-          <div class="stage-topline"><span>DIMENSIONAL CRAFT · 3D MONOLITH</span><span>EST. 2026</span></div>
-          <div class="stage-frame">
-            <div class="stage-grid"></div>
-            <div class="stage-halo" aria-hidden="true"></div>
-            <div class="monolith-scene">
-              <div class="monolith-3d" id="hero-monolith">
-                <div class="monolith-face monolith-front">
-                  <div class="monolith-sheen" aria-hidden="true"></div>
-                  <img class="monolith-lockup" src="assets/images/jl-lockup.png" alt="Jelvinth Lakshmanan — Independent Digital Studio" width="220" height="132">
-                </div>
-                <div class="monolith-face monolith-back"></div>
-                <div class="monolith-face monolith-right"></div>
-                <div class="monolith-face monolith-left"></div>
-                <div class="monolith-face monolith-top"></div>
-                <div class="monolith-face monolith-bottom"></div>
+        <div class="hero-stage reveal" data-mood="champagne" aria-label="Interactive website theme and UI studio preview">
+          <div class="stage-topline"><span>INTERACTIVE UI LAB</span><span>LIVE SITE CONTROLS</span></div>
+          <div class="stage-frame atelier-frame">
+            <div class="aurora-layer" aria-hidden="true">
+              <span class="aurora-orb aurora-orb-1"></span>
+              <span class="aurora-orb aurora-orb-2"></span>
+              <span class="aurora-orb aurora-orb-3"></span>
+            </div>
+            <div class="orbit-system" aria-hidden="true">
+              <span class="orbit-ring orbit-ring-outer"><i class="orbit-dot orbit-dot-a"></i></span>
+              <span class="orbit-ring orbit-ring-inner"><i class="orbit-dot orbit-dot-b"></i></span>
+              <span class="orbit-ring orbit-ring-tilt"></span>
+            </div>
+            <div class="atelier-core">
+              <div class="core-ring" aria-hidden="true"></div>
+              <div class="core-glass">
+                <img class="core-lockup" src="assets/images/jl-lockup.png" alt="Jelvinth Lakshmanan — Independent Digital Studio" width="220" height="132">
               </div>
             </div>
-            <span class="stage-coordinate">11°52' N<br>75°22' E</span>
-            <span class="stage-caption">MONOLITH 01</span>
+            <div class="atelier-chip chip-craft" aria-hidden="true">
+              <span class="chip-dot"></span>
+              <div><strong>Bespoke Design</strong><small>Editorial &amp; spatial UI</small></div>
+            </div>
+            <div class="atelier-chip chip-motion" aria-hidden="true">
+              <span class="chip-bars"><i></i><i></i><i></i></span>
+              <div><strong>Fluid Motion</strong><small>Tactile 60 fps craft</small></div>
+            </div>
+            <div class="atelier-chip chip-global" aria-hidden="true">
+              <span class="chip-badge">◎</span>
+              <div><strong>Global Ready</strong><small>INR · USD · EUR · GBP</small></div>
+            </div>
           </div>
-          <div class="stage-controls" role="group" aria-label="Select 3D monolith finish">
-            <button type="button" class="finish-tab is-active" data-finish-mode="obsidian">Obsidian</button>
-            <button type="button" class="finish-tab" data-finish-mode="graphite">Midnight Graphite</button>
-            <button type="button" class="finish-tab" data-finish-mode="slate">Deep Slate</button>
+          <div class="stage-lab">
+            <div class="stage-controls" role="group" aria-label="Switch website color theme">
+              <button type="button" class="mood-tab is-active" data-mood-mode="champagne"><i class="swatch swatch-champagne" aria-hidden="true"></i>Champagne</button>
+              <button type="button" class="mood-tab" data-mood-mode="aurora"><i class="swatch swatch-aurora" aria-hidden="true"></i>Aurora</button>
+              <button type="button" class="mood-tab" data-mood-mode="amber"><i class="swatch swatch-amber" aria-hidden="true"></i>Amber</button>
+              <button type="button" class="mood-tab" data-mood-mode="cobalt"><i class="swatch swatch-cobalt" aria-hidden="true"></i>Cobalt</button>
+            </div>
+            <div class="stage-tweaks" role="group" aria-label="Adjust website interface style">
+              <button type="button" class="tweak-btn" id="toggle-corners" data-state="soft" aria-pressed="false">Corners: Soft</button>
+              <button type="button" class="tweak-btn" id="toggle-motion" data-state="live" aria-pressed="false">Motion: Live</button>
+            </div>
           </div>
-          <div class="stage-bottom"><span>DRAG OR SCROLL TO ROTATE</span><span>KERALA, INDIA</span></div>
+          <div class="stage-bottom"><span>TRY CHANGING THE WHOLE SITE</span><span id="active-theme-label">CHAMPAGNE</span></div>
         </div>
       </div>
       <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>INDEPENDENT BY DESIGN</span></div>
@@ -116,7 +135,7 @@
         <div class="project-info">
           <div class="project-index">01 — COMMERCIAL ARCHITECTURE</div>
           <h3>Mine<br><em>Architects.</em></h3>
-          <p>A dark monolithic architectural showcase built around rich materiality, refined editorial serif headlines and an effortless path to consultation.</p>
+          <p>An expressive dark-mode architectural showcase built around rich materiality, refined editorial headlines and an effortless path to consultation.</p>
           <ul class="tag-list"><li>Spatial direction</li><li>Architectural UI</li><li>Desktop &amp; mobile build</li><li>SEO foundations</li></ul>
           <a class="arrow-link" href="https://mine-architects.vercel.app/" target="_blank" rel="noopener noreferrer">View live website <span>↗</span></a>
         </div>
@@ -143,14 +162,50 @@
       </article>
     </section>
 
+    <section class="playground section-pad" id="playground">
+      <div class="section-label reveal"><span>03 / INTERACTIVE BREAK</span><span>TAKE 15 SECONDS</span></div>
+      <div class="section-heading reveal">
+        <h2>Catch the<br><em>spark.</em></h2>
+        <p>Test your cursor reflex in a quick 15-second studio mini game. Chain fast taps to build a streak and beat your best score.</p>
+      </div>
+      <div class="game-shell reveal">
+        <div class="game-hud" aria-live="polite">
+          <div class="game-stat"><span>SCORE</span><strong id="game-score">0</strong></div>
+          <div class="game-stat"><span>BEST</span><strong id="game-best">0</strong></div>
+          <div class="game-stat"><span>AVG</span><strong id="game-avg">—</strong></div>
+          <div class="game-stat"><span>TIME</span><strong id="game-time">15s</strong></div>
+          <button type="button" class="game-start" id="game-start">Start game <span>↗</span></button>
+        </div>
+        <div class="game-board" id="game-board" aria-label="Catch the Spark playfield">
+          <div class="game-overlay" id="game-overlay">
+            <strong id="game-message">Ready for a quick reflex round?</strong>
+            <span id="game-sub">Hit as many glowing sparks as you can before the clock hits zero.</span>
+          </div>
+          <span class="game-ripple" id="game-ripple" aria-hidden="true"></span>
+          <button type="button" class="game-target" id="game-target" aria-label="Catch the spark" hidden>
+            <span class="game-target-core" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="services section-pad" id="services">
-      <div class="section-label reveal"><span>03 / STUDIO TIERS &amp; INVESTMENT</span><span>SCOPED FOR IMPACT</span></div>
-      <div class="section-heading reveal"><h2>Make room for<br><em>what's next.</em></h2><p>Choose an architectural foundation. Every project is tailored around your positioning, content and audience experience.</p></div>
+      <div class="section-label reveal"><span>04 / STUDIO TIERS &amp; INVESTMENT</span><span>SCOPED FOR IMPACT</span></div>
+      <div class="section-heading reveal"><h2>Make room for<br><em>what's next.</em></h2><p>Choose a tailored foundation. Pricing adapts automatically to your region and can be switched anytime.</p></div>
+      <div class="currency-bar reveal" role="group" aria-label="Select display currency">
+        <span class="currency-region" id="currency-region">Indicative pricing · India (INR)</span>
+        <div class="currency-pills">
+          <button type="button" class="currency-pill is-active" data-currency="INR">INR ₹</button>
+          <button type="button" class="currency-pill" data-currency="USD">USD $</button>
+          <button type="button" class="currency-pill" data-currency="EUR">EUR €</button>
+          <button type="button" class="currency-pill" data-currency="GBP">GBP £</button>
+        </div>
+      </div>
       <div class="pricing-grid">
         <article class="price-card reveal">
           <div class="price-top"><span>01 / STARTER</span><span>01—03 PAGES</span></div>
           <h3>Essential<br>Identity</h3>
-          <div class="price">₹10,000<span> onwards</span></div>
+          <div class="price" data-price-tier="starter" data-price-suffix=" onwards">₹10,000<span> onwards</span></div>
           <p>For creators, consultants and personal brands ready for a sharp, restrained digital presence.</p>
           <ul><li>Custom responsive architecture</li><li>Restrained surface styling</li><li>Mobile-first micro-motion</li><li>WhatsApp inquiry integration</li><li>Vercel edge hosting with SSL</li></ul>
           <a class="price-link" href="#contact" data-package="Essential Identity">Enquire about this package <span>↗</span></a>
@@ -159,7 +214,7 @@
           <div class="featured-label">SIGNATURE</div>
           <div class="price-top"><span>02 / BUSINESS</span><span>UP TO 05 PAGES</span></div>
           <h3>Studio &amp; Business<br>Flagship</h3>
-          <div class="price">₹20,000<span> onwards</span></div>
+          <div class="price" data-price-tier="flagship" data-price-suffix=" onwards">₹20,000<span> onwards</span></div>
           <p>For architectural practices and businesses needing an authoritative, high-depth digital flagship.</p>
           <ul><li>Multi-page spatial flagship</li><li>Interactive 3D device showcases</li><li>Custom domain &amp; edge setup</li><li>On-page SEO architecture</li><li>Structured schema markup</li></ul>
           <a class="price-link" href="#contact" data-package="Studio & Business Flagship">Enquire about this package <span>↗</span></a>
@@ -167,17 +222,17 @@
         <article class="price-card reveal">
           <div class="price-top"><span>03 / BESPOKE</span><span>SCOPED TO PROJECT</span></div>
           <h3>Bespoke 3D<br>Experience</h3>
-          <div class="price">₹30,000<span> +</span></div>
+          <div class="price" data-price-tier="bespoke" data-price-suffix=" +">₹30,000<span> +</span></div>
           <p>For brands seeking custom 3D staging, scroll-choreographed scenes and tailored interactions.</p>
           <ul><li>Bespoke 3D &amp; spatial direction</li><li>Scroll-driven 3D hero stages</li><li>Custom motion &amp; SVG physics</li><li>Third-party &amp; CMS integrations</li><li>Cross-device QA &amp; launch care</li></ul>
           <a class="price-link" href="#contact" data-package="Bespoke 3D Experience">Enquire about this package <span>↗</span></a>
         </article>
       </div>
-      <p class="pricing-note">Indicative starting prices in INR. Final quotation depends on scope, content, integrations and timeline. Domain registration and paid third-party services, if required, are billed separately.</p>
+      <p class="pricing-note" id="pricing-note">Indicative starting prices in INR. Final quotation depends on scope, content, integrations and timeline. Domain registration and paid third-party services, if required, are billed separately.</p>
     </section>
 
     <section class="process section-pad">
-      <div class="section-label reveal"><span>04 / STUDIO WORKFLOW</span><span>CONCEPT TO DIMENSION</span></div>
+      <div class="section-label reveal"><span>05 / STUDIO WORKFLOW</span><span>CONCEPT TO DIMENSION</span></div>
       <div class="section-heading reveal"><h2>Clear steps.<br><em>Elevated outcomes.</em></h2><p>A disciplined architectural process keeps every milestone focused, transparent and calibrated.</p></div>
       <div class="process-list">
         <article class="process-step reveal"><span>01</span><div><h3>Spatial discovery</h3><p>Brand positioning, dimensional art direction, sitemap architecture and interaction strategy.</p></div><b>↗</b></article>
@@ -188,7 +243,7 @@
     </section>
 
     <section class="contact section-pad" id="contact">
-      <div class="section-label reveal"><span>05 / START A PROJECT</span><span>LET'S BUILD SOMETHING DIMENSIONAL</span></div>
+      <div class="section-label reveal"><span>06 / START A PROJECT</span><span>LET'S BUILD SOMETHING DIMENSIONAL</span></div>
       <div class="contact-grid">
         <div class="contact-copy reveal">
           <p class="eyebrow"><span class="eyebrow-line"></span> OPEN FOR SELECT PROJECTS</p>
