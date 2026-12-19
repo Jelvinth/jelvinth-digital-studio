@@ -15,6 +15,19 @@ function getSupabaseConfig() {
   return { url, key };
 }
 
+function buildServiceHeaders(key, extra) {
+  const headers = {
+    apikey: key,
+    "Content-Type": "application/json",
+    ...(extra || {})
+  };
+  // Legacy service_role JWTs require Authorization: Bearer; new sb_secret_* keys use apikey only.
+  if (key.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 function getSupabaseAuthConfig() {
   const url = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
   const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || "";
@@ -265,6 +278,7 @@ function sendJson(res, status, data) {
 module.exports = {
   DEFAULT_SESSION_TTL,
   getSupabaseConfig,
+  buildServiceHeaders,
   getSupabaseAuthConfig,
   isSecureRequest,
   buildAccessCookie,
