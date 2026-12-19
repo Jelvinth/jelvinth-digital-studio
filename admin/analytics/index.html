@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101112">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Analytics Dashboard — Jelvinth Digital Studio</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/analytics.css?v=1">
+</head>
+<body>
+  <header class="dash-header">
+    <a class="dash-brand" href="/" aria-label="Back to studio website">
+      <img src="/assets/images/jl-monogram.png" alt="JL monogram" width="32" height="28">
+      <span><strong>ANALYTICS</strong><small>JELVINTH DIGITAL STUDIO</small></span>
+    </a>
+    <div class="dash-header-actions">
+      <span class="dash-user" id="user-email" hidden></span>
+      <a class="dash-link" href="/">View site ↗</a>
+      <button type="button" class="dash-btn dash-btn-ghost" id="logout-btn" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <!-- Auth Gate -->
+    <section class="auth-gate" id="auth-gate" hidden>
+      <div class="auth-card">
+        <p class="dash-eyebrow">PROTECTED DASHBOARD</p>
+        <h1>Studio <em>Analytics</em></h1>
+        <p class="auth-lede">Sign in with your Supabase Auth admin account to view first-party, cookieless reach and traffic trends.</p>
+        <form id="login-form" class="auth-form" autocomplete="on">
+          <label for="admin-email">Email</label>
+          <input id="admin-email" name="email" type="email" placeholder="you@domain.com" required autocomplete="email">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+          <p class="auth-error" id="auth-error" role="alert" hidden></p>
+          <button type="submit" class="dash-btn dash-btn-primary" id="login-submit">Sign in with Supabase ↗</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="dash-content" id="dash-content" hidden>
+      <div class="dash-toolbar">
+        <div>
+          <p class="dash-eyebrow">FIRST-PARTY · COOKIELESS</p>
+          <h1>Reach &amp; <em>Traffic</em></h1>
+        </div>
+        <div class="range-group" role="group" aria-label="Select date range">
+          <button type="button" class="range-btn" data-range="today">Today</button>
+          <button type="button" class="range-btn" data-range="7d">7D</button>
+          <button type="button" class="range-btn is-active" data-range="30d">30D</button>
+          <button type="button" class="range-btn" data-range="90d">90D</button>
+          <button type="button" class="range-btn" data-range="all">All</button>
+        </div>
+      </div>
+
+      <p class="dash-banner dash-banner-error" id="dash-error" role="alert" hidden></p>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpi-grid">
+        <article class="kpi-card">
+          <span>TOTAL PAGE VIEWS</span>
+          <strong id="kpi-views">—</strong>
+          <small class="kpi-delta" id="kpi-views-delta">Loading…</small>
+        </article>
+        <article class="kpi-card">
+          <span>UNIQUE VISITORS</span>
+          <strong id="kpi-uniques">—</strong>
+          <small class="kpi-delta" id="kpi-uniques-delta">Loading…</small>
+        </article>
+        <article class="kpi-card">
+          <span>TOP TRAFFIC SOURCE</span>
+          <strong id="kpi-source">—</strong>
+          <small class="kpi-delta" id="kpi-source-sub">In selected range</small>
+        </article>
+        <article class="kpi-card">
+          <span>TODAY'S VIEWS</span>
+          <strong id="kpi-today">—</strong>
+          <small class="kpi-delta">UTC calendar day</small>
+        </article>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" hidden>
+        <h2>No page views recorded yet</h2>
+        <p>Once visitors load your live site (with Supabase connected and env vars set), traffic trends and breakdowns will appear here automatically.</p>
+      </div>
+
+      <!-- Chart -->
+      <article class="panel chart-panel" id="chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Reach over time</h2>
+            <p>Daily page views vs. unique visitors</p>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-dot legend-views"></i>Page views</span>
+            <span><i class="legend-dot legend-uniques"></i>Unique visitors</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <svg id="reach-chart" class="reach-chart" viewBox="0 0 800 260" role="img" aria-label="Daily page views and unique visitors chart"></svg>
+          <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+        </div>
+      </article>
+
+      <!-- Breakdown Grid -->
+      <div class="breakdown-grid">
+        <article class="panel">
+          <div class="panel-head"><h2>Top pages</h2><span class="panel-meta">Views / Uniques</span></div>
+          <div class="bar-list" id="list-pages"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h2>Traffic sources</h2><span class="panel-meta">Referrers</span></div>
+          <div class="bar-list" id="list-referrers"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h2>UTM campaigns</h2><span class="panel-meta">source / medium / campaign</span></div>
+          <div class="bar-list" id="list-campaigns"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Tech breakdown</h2>
+            <div class="mini-tabs" role="group" aria-label="Select tech breakdown">
+              <button type="button" class="mini-tab is-active" data-tech="devices">Devices</button>
+              <button type="button" class="mini-tab" data-tech="browsers">Browsers</button>
+              <button type="button" class="mini-tab" data-tech="os">OS</button>
+            </div>
+          </div>
+          <div class="bar-list" id="list-tech"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h2>Top countries</h2><span class="panel-meta">Edge header</span></div>
+          <div class="bar-list" id="list-countries"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h2>Top cities</h2><span class="panel-meta">Edge header</span></div>
+          <div class="bar-list" id="list-cities"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/analytics-dashboard.js?v=2" defer></script>
+</body>
+</html>

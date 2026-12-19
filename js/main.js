@@ -455,6 +455,25 @@
     });
   }
 
+  document.querySelectorAll("[data-legal-open]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dialogId = btn.getAttribute("data-legal-open");
+      const dialog = dialogId ? document.getElementById(dialogId) : null;
+      if (dialog && typeof dialog.showModal === "function") {
+        dialog.showModal();
+      }
+    });
+  });
+
+  document.querySelectorAll(".legal-dialog").forEach(dialog => {
+    dialog.querySelectorAll("[data-legal-close]").forEach(closeBtn => {
+      closeBtn.addEventListener("click", () => dialog.close());
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+
   if (!prefersReducedMotion && finePointer) {
     const tiltConfigs = [
       { selector: ".hero-stage", maxDeg: 5 },

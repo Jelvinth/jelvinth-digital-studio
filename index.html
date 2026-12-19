@@ -10,10 +10,11 @@
   <title>Jelvinth Lakshmanan — Independent Digital Studio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/jl-monogram.png">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="intro-loader" id="intro-loader" aria-hidden="true">
     <div class="loader-inner">
       <img src="assets/images/jl-lockup.png" alt="" width="240" height="144">
@@ -38,7 +39,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero section-pad" id="home">
       <div class="hero-grid">
         <div class="hero-copy reveal">
@@ -266,9 +267,54 @@
       <img src="assets/images/jl-lockup.png" alt="Jelvinth Lakshmanan — Independent Digital Studio" width="152" height="91">
     </a>
     <p>Independent by design. Sculpted in depth.</p>
+    <div class="footer-legal">
+      <button type="button" class="legal-link" data-legal-open="privacy-dialog">Privacy &amp; Storage</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="legal-link" data-legal-open="terms-dialog">Terms &amp; Pricing</button>
+    </div>
     <span>© <span id="year">2026</span> JELVINTH LAKSHMANAN</span>
     <a href="#home" class="back-top">BACK TO TOP ↑</a>
   </footer>
-  <script src="js/main.js?v=3" defer></script>
+
+  <dialog class="legal-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="legal-dialog-head">
+      <h2 id="privacy-title">Privacy &amp; Local Storage Notice</h2>
+      <button type="button" class="legal-close" data-legal-close aria-label="Close privacy notice">×</button>
+    </div>
+    <div class="legal-dialog-body">
+      <p><strong>Effective date:</strong> December 2026 · <strong>Controller:</strong> Jelvinth Lakshmanan — Independent Digital Studio, Kannur, Kerala, India.</p>
+      <h3>First-party cookieless analytics</h3>
+      <p>This website uses privacy-friendly, first-party page-view analytics with no advertising cookies, tracking pixels, or third-party scripts. On each page load, it records the page path, referring domain, UTM parameters (if present), browser/device type, and approximate country/city from Vercel edge headers. Unique visitors are estimated using a daily rotating salted SHA-256 hash—raw IP addresses are never stored.</p>
+      <h3>Local browser storage only</h3>
+      <p>To remember your interface preferences, the site stores small values locally in your own browser using <code>localStorage</code>: selected color theme (<code>jds_theme</code>), corner style (<code>jds_corners</code>), motion setting (<code>jds_motion</code>), display currency (<code>jds_currency</code>), and mini game high score (<code>jds_best_score</code>). These values stay on your device and can be cleared anytime in your browser settings. Because no tracking cookies are used, no cookie consent banner is required.</p>
+      <h3>Hosting &amp; external links</h3>
+      <p>This static site is hosted on Vercel, which processes standard technical request logs (such as IP address and browser user-agent) to deliver the site securely. Choosing to click external links (such as WhatsApp, email, phone, or linked portfolio websites) opens third-party services governed by their own privacy policies.</p>
+      <h3>Your rights &amp; contact</h3>
+      <p>Consistent with applicable laws including India's Digital Personal Data Protection Act, 2023 (DPDP), UK GDPR, and EU GDPR, we only process information you choose to share directly via email or WhatsApp. Contact <a href="mailto:jelvinthlakshmanan@gmail.com">jelvinthlakshmanan@gmail.com</a> for any privacy questions.</p>
+    </div>
+  </dialog>
+
+  <dialog class="legal-dialog" id="terms-dialog" aria-labelledby="terms-title">
+    <div class="legal-dialog-head">
+      <h2 id="terms-title">Terms &amp; Pricing Notice</h2>
+      <button type="button" class="legal-close" data-legal-close aria-label="Close terms notice">×</button>
+    </div>
+    <div class="legal-dialog-body">
+      <p><strong>Effective date:</strong> December 2026 · <strong>Operator:</strong> Jelvinth Lakshmanan — Independent Digital Studio, Kannur, Kerala, India.</p>
+      <h3>Indicative pricing &amp; currency conversion</h3>
+      <p>All prices displayed on this site (INR, USD, EUR, GBP) are indicative starting estimates. Regional currency amounts are approximate conversions from INR based on your browser time zone or locale. Final project fees, timelines, and deliverables are confirmed in a written proposal before work begins.</p>
+      <h3>Payments, cancellations &amp; refunds</h3>
+      <p>No online payments or checkouts are processed through this website. Deposit schedules, revision limits, cancellations, and refund terms are governed by the signed project agreement for each client engagement.</p>
+      <h3>Intellectual property &amp; portfolio display</h3>
+      <p>Original site design, code, copy, and branding belong to Jelvinth Lakshmanan unless otherwise stated. Client names and project screenshots remain the property of their respective owners and are shown for portfolio illustration.</p>
+      <h3>External links &amp; liability</h3>
+      <p>External websites linked from this studio showcase are operated independently; Jelvinth Lakshmanan is not responsible for their content or availability. Information on this site is provided “as is” without warranty of completeness or suitability for a specific purpose.</p>
+      <h3>Contact</h3>
+      <p>Questions about these terms can be directed to <a href="mailto:jelvinthlakshmanan@gmail.com">jelvinthlakshmanan@gmail.com</a> or <a href="tel:+917012456529">+91 70124 56529</a>.</p>
+    </div>
+  </dialog>
+
+  <script src="js/main.js?v=4" defer></script>
+  <script src="js/tracker.js?v=1" defer></script>
 </body>
 </html>
