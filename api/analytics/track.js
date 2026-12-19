@@ -2,6 +2,7 @@
 
 const {
   getSupabaseConfig,
+  buildServiceHeaders,
   isBotOrPrefetch,
   isLocalhostRequest,
   computeVisitorHash,
@@ -77,12 +78,7 @@ module.exports = async function handler(req, res) {
   try {
     const response = await fetch(`${supabase.url}/rest/v1/analytics_pageviews`, {
       method: "POST",
-      headers: {
-        apikey: supabase.key,
-        Authorization: `Bearer ${supabase.key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal"
-      },
+      headers: buildServiceHeaders(supabase.key, { Prefer: "return=minimal" }),
       body: JSON.stringify(row)
     });
 

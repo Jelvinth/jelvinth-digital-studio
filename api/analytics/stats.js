@@ -1,6 +1,6 @@
 "use strict";
 
-const { getSupabaseConfig, verifyAdminRequest, sendJson } = require("./_shared");
+const { getSupabaseConfig, buildServiceHeaders, verifyAdminRequest, sendJson } = require("./_shared");
 
 function getDateWindow(rangeKey) {
   const now = new Date();
@@ -64,11 +64,7 @@ module.exports = async function handler(req, res) {
   try {
     const response = await fetch(`${supabase.url}/rest/v1/rpc/get_analytics_summary`, {
       method: "POST",
-      headers: {
-        apikey: supabase.key,
-        Authorization: `Bearer ${supabase.key}`,
-        "Content-Type": "application/json"
-      },
+      headers: buildServiceHeaders(supabase.key),
       body: JSON.stringify({
         p_start: win.p_start,
         p_end: win.p_end,
@@ -78,7 +74,9 @@ module.exports = async function handler(req, res) {
     });
 
     if (!response.ok) {
-      return sendJson(res, 502, { error: "Failed to query analytics summary" });
+      const errBody = await response.json().catch(() => ({}));
+      const detail = errBody.code || errBody.message || `HTTP ${response.status}`;
+      return sendJson(res, 502, { error: `Failed to query analytics summary (${detail})` });
     }
 
     const summary = await response.json();
