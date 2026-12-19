@@ -129,7 +129,7 @@
     if (points.length === 0) return;
 
     const maxVal = Math.max(...points.map(p => Math.max(Number(p.views || 0), Number(p.uniques || 0))), 1);
-    const niceMax = Math.ceil(maxVal * 1.15);
+    const niceMax = Math.max(4, Math.ceil(maxVal / 4) * 4);
 
     const makeEl = (tag, attrs) => {
       const el = document.createElementNS(svgNS, tag);
