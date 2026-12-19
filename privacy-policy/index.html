@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101112">
+  <meta name="description" content="Privacy Policy for Jelvinth Lakshmanan — Independent Digital Studio. Learn about our cookieless first-party analytics, local storage, and your rights under India's DPDP Act and GDPR.">
+  <meta name="robots" content="index,follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Privacy Policy — Jelvinth Lakshmanan</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/legal.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="legal-header">
+    <a class="legal-brand" href="/" aria-label="Jelvinth Lakshmanan home">
+      <img src="/assets/images/jl-monogram.png" alt="Jelvinth Lakshmanan JL monogram" width="34" height="30">
+      <span><strong>JELVINTH LAKSHMANAN</strong><small>INDEPENDENT DIGITAL STUDIO</small></span>
+    </a>
+    <a class="legal-back" href="/">← Back to studio</a>
+  </header>
+
+  <main class="legal-main" id="main-content">
+    <p class="legal-eyebrow">LEGAL &amp; PRIVACY</p>
+    <h1>Privacy <em>Policy</em></h1>
+    <p class="legal-updated"><strong>Effective date:</strong> December 19, 2026 · <strong>Last updated:</strong> December 19, 2026</p>
+
+    <div class="legal-card">
+      <p><strong>Short summary:</strong> This public studio website has no contact forms, no advertising cookies, no third-party analytics, and no tracking pixels. We run a lightweight, first-party, cookieless page-view counter that never stores raw IP addresses or personal identity.</p>
+    </div>
+
+    <h2>1. Who We Are (Data Fiduciary / Controller)</h2>
+    <p><strong>Business Name:</strong> Jelvinth Lakshmanan — Independent Digital Studio<br>
+       <strong>Location:</strong> Kannur, Kerala, India<br>
+       <strong>Registered Address:</strong> [PLACEHOLDER: Optional street/mailing address]<br>
+       <strong>Email:</strong> <a href="mailto:jelvinthlakshmanan@gmail.com">jelvinthlakshmanan@gmail.com</a><br>
+       <strong>Phone / WhatsApp:</strong> <a href="tel:+917012456529">+91 70124 56529</a></p>
+
+    <h2>2. Data We Collect</h2>
+    <ul>
+      <li><strong>No public web forms:</strong> This site does not collect names, emails, or messages through on-site forms.</li>
+      <li><strong>Direct inquiries (WhatsApp, Email, Phone):</strong> If you choose to contact us via email, phone, or WhatsApp, we process only the information you voluntarily share (such as your name, contact details, and project brief) to respond to your inquiry and prepare a proposal.</li>
+      <li><strong>First-party cookieless analytics:</strong> When you visit the public site, a lightweight script sends a non-personal page-view event to our own server endpoint (<code>/api/analytics/track</code>). It records:
+        <ul>
+          <li>Page path (for example <code>/</code>)</li>
+          <li>Referring domain (if any, excluding self-referrals)</li>
+          <li>UTM campaign parameters (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), if present in the URL</li>
+          <li>Device type (mobile, tablet, desktop), browser family, and OS family</li>
+          <li>Approximate country and city derived from Vercel edge headers (<code>x-vercel-ip-country</code>, <code>x-vercel-ip-city</code>)</li>
+          <li>A daily rotating salted SHA-256 <code>visitor_hash</code> used solely to estimate unique daily visitors — <strong>raw IP addresses are never stored</strong></li>
+        </ul>
+      </li>
+      <li><strong>Local browser preferences:</strong> Your theme, corner style, motion setting, display currency, and mini-game high score are saved only in your own browser's <code>localStorage</code>. See our <a href="/cookie-policy">Cookie Policy</a> for exact keys.</li>
+    </ul>
+
+    <h2>3. How Data Is Stored &amp; Protected</h2>
+    <ul>
+      <li><strong>Hosting:</strong> Hosted on <strong>Vercel</strong>, which processes standard technical server logs (such as IP address and request metadata) to deliver the website securely over HTTPS.</li>
+      <li><strong>Analytics database:</strong> Aggregated cookieless page-view records are stored in <strong>Supabase Postgres</strong> with Row-Level Security (RLS) enabled and access restricted strictly to the server-side service key.</li>
+      <li><strong>Admin access:</strong> Only the authenticated studio administrator can view analytics via <code>/admin/analytics</code> using Supabase Auth with an <code>HttpOnly; SameSite=Strict; Secure</code> session cookie.</li>
+      <li><strong>Retention:</strong> Analytics records are retained for up to <strong>[PLACEHOLDER: e.g., 12 or 24 months]</strong> for traffic trend analysis. Inquiry emails/messages are retained only as long as needed for client communication, contracts, or tax/accounting compliance.</li>
+    </ul>
+
+    <h2>4. Third-Party Services &amp; Links</h2>
+    <p>This site loads no external fonts, advertising networks, social embeds, or iframe widgets. Clicking outbound links—such as WhatsApp (<code>wa.me</code>), email, phone, or linked client portfolio sites—takes you to independent third-party services governed by their own privacy policies.</p>
+
+    <h2>5. Your Rights (India DPDP Act, 2023 &amp; EU/UK GDPR)</h2>
+    <p>Depending on where you live—including under India's <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>, the <strong>UK GDPR</strong>, and the <strong>EU GDPR</strong>—you have the right to:</p>
+    <ul>
+      <li>Know what personal data (if any) we hold about you and request a copy.</li>
+      <li>Request correction of inaccurate personal data.</li>
+      <li>Request deletion/erasure of personal data you have shared with us (such as inquiry messages).</li>
+      <li>Withdraw consent or object to processing where consent applies.</li>
+      <li>Lodge a grievance or complaint with us—or with the relevant data protection authority (such as the Data Protection Board of India once operational, the UK ICO, or your local EU supervisory authority).</li>
+    </ul>
+    <p><strong>Note on analytics:</strong> Because our analytics events use a daily rotating hash and contain no names, emails, cookies, or raw IP addresses, we cannot link past analytics rows back to an individual visitor.</p>
+
+    <h2>6. Grievance Officer &amp; Deletion Requests</h2>
+    <p>To request access, correction, or deletion of personal information you shared directly, or to raise a privacy concern under the DPDP Act, contact:<br>
+       <strong>Grievance Contact:</strong> [PLACEHOLDER: Jelvinth Lakshmanan or designated contact]<br>
+       <strong>Email:</strong> <a href="mailto:jelvinthlakshmanan@gmail.com">jelvinthlakshmanan@gmail.com</a><br>
+       We aim to acknowledge and respond within <strong>7–30 days</strong>.</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>We may update this policy if the website's features or legal requirements change. The latest effective date will always appear at the top of this page.</p>
+  </main>
+
+  <footer class="legal-footer">
+    <span>© 2026 Jelvinth Lakshmanan — Independent Digital Studio</span>
+    <nav aria-label="Legal">
+      <a href="/privacy-policy" aria-current="page">Privacy Policy</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/cookie-policy">Cookie Policy</a>
+      <a href="/refund-policy">Refund Policy</a>
+    </nav>
+  </footer>
+</body>
+</html>
