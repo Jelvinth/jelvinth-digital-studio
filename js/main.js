@@ -9,10 +9,9 @@
     if (prefersReducedMotion) {
       dismissLoader();
     } else {
-      window.addEventListener("load", () => {
-        window.setTimeout(dismissLoader, 580);
-      }, { once: true });
-      window.setTimeout(dismissLoader, 1300);
+      window.requestAnimationFrame(() => {
+        window.setTimeout(dismissLoader, 150);
+      });
     }
   }
 
