@@ -5,6 +5,8 @@ const {
   buildServiceHeaders,
   isBotOrPrefetch,
   isLocalhostRequest,
+  isAllowedOrigin,
+  checkRateLimit,
   computeVisitorHash,
   parseUserAgent,
   sanitizeString,
@@ -19,6 +21,16 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return sendJson(res, 405, { error: "Method not allowed" });
+  }
+
+  if (!isAllowedOrigin(req)) {
+    return sendJson(res, 403, { error: "Forbidden origin" });
+  }
+
+  const rl = checkRateLimit(req, "track", 60, 60 * 1000);
+  if (!rl.allowed) {
+    res.setHeader("Retry-After", String(rl.retryAfterSec));
+    return sendJson(res, 429, { error: "Too many requests" });
   }
 
   const allowLocalhost = String(process.env.ANALYTICS_ALLOW_LOCALHOST || "").toLowerCase() === "true";
@@ -60,6 +72,10 @@ module.exports = async function handler(req, res) {
   const country = decodeGeoHeader(headers["x-vercel-ip-country"]);
   const city = decodeGeoHeader(headers["x-vercel-ip-city"]);
   const visitor_hash = computeVisitorHash(req);
+  if (!visitor_hash) {
+    res.statusCode = 204;
+    return res.end();
+  }
 
   const row = {
     path,

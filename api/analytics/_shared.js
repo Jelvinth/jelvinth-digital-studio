@@ -4,6 +4,7 @@ const crypto = require("crypto");
 
 const ACCESS_COOKIE_NAME = "jds_sb_access";
 const DEFAULT_SESSION_TTL = 3600; // 1 hour fallback if expires_in absent
+const rateLimitStore = new Map();
 
 const BOT_PATTERN =
   /bot|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|linkedinbot|twitterbot|whatsapp|telegrambot|slackbot|discordbot|headlesschrome|phantomjs|puppeteer|playwright|lighthouse|pagespeed|uptime|pingdom|curl|wget|python-requests|go-http-client|axios|java\//i;
@@ -163,14 +164,51 @@ function isLocalhostRequest(req) {
 }
 
 function computeVisitorHash(req) {
+  const salt = process.env.ANALYTICS_HASH_SALT || "";
+  if (!salt && !isLocalhostRequest(req)) {
+    return null;
+  }
+  const effectiveSalt = salt || "local-dev-only";
   const day = new Date().toISOString().slice(0, 10); // UTC YYYY-MM-DD (daily rotation)
-  const salt = process.env.ANALYTICS_HASH_SALT || "default-dev-salt";
   const ip = getClientIp(req);
   const ua = String((req.headers && req.headers["user-agent"]) || "");
   return crypto
     .createHash("sha256")
-    .update(`${day}|${salt}|${ip}|${ua}`)
+    .update(`${day}|${effectiveSalt}|${ip}|${ua}`)
     .digest("hex");
+}
+
+function isAllowedOrigin(req) {
+  const headers = req.headers || {};
+  const origin = headers.origin;
+  if (!origin) return true;
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const reqHost = String(headers.host || "").toLowerCase();
+    return Boolean(reqHost && originHost === reqHost);
+  } catch (_) {
+    return false;
+  }
+}
+
+function checkRateLimit(req, bucket, maxRequests, windowMs) {
+  const now = Date.now();
+  const key = `${bucket}:${getClientIp(req)}`;
+  if (rateLimitStore.size > 5000) {
+    for (const [k, entry] of rateLimitStore.entries()) {
+      if (entry.resetAt <= now) rateLimitStore.delete(k);
+    }
+  }
+  const current = rateLimitStore.get(key);
+  if (!current || current.resetAt <= now) {
+    rateLimitStore.set(key, { count: 1, resetAt: now + windowMs });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (current.count >= maxRequests) {
+    return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((current.resetAt - now) / 1000)) };
+  }
+  current.count += 1;
+  return { allowed: true, retryAfterSec: 0 };
 }
 
 function parseUserAgent(uaRaw) {
@@ -244,17 +282,20 @@ async function readJsonBody(req, maxBytes) {
   const limit = maxBytes || 4096;
   if (req.body && typeof req.body === "object") return req.body;
   if (typeof req.body === "string") {
-    if (req.body.length > limit) throw new Error("PAYLOAD_TOO_LARGE");
+    if (Buffer.byteLength(req.body, "utf8") > limit) throw new Error("PAYLOAD_TOO_LARGE");
     return req.body ? JSON.parse(req.body) : {};
   }
   return new Promise((resolve, reject) => {
     let raw = "";
+    let byteLen = 0;
     req.on("data", chunk => {
-      raw += chunk;
-      if (raw.length > limit) {
+      byteLen += Buffer.byteLength(chunk, "utf8");
+      if (byteLen > limit) {
         reject(new Error("PAYLOAD_TOO_LARGE"));
         if (typeof req.destroy === "function") req.destroy();
+        return;
       }
+      raw += chunk;
     });
     req.on("end", () => {
       if (!raw) return resolve({});
@@ -287,6 +328,8 @@ module.exports = {
   verifyAdminRequest,
   isBotOrPrefetch,
   isLocalhostRequest,
+  isAllowedOrigin,
+  checkRateLimit,
   computeVisitorHash,
   parseUserAgent,
   sanitizeString,

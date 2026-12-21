@@ -8,6 +8,8 @@ const {
   extractAccessToken,
   isAdminUser,
   verifyAdminRequest,
+  isAllowedOrigin,
+  checkRateLimit,
   readJsonBody,
   sendJson
 } = require("./_shared");
@@ -30,6 +32,9 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === "DELETE") {
+    if (!isAllowedOrigin(req)) {
+      return sendJson(res, 403, { error: "Forbidden origin" });
+    }
     const token = extractAccessToken(req);
     if (authCfg && token) {
       try {
@@ -53,6 +58,21 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 405, { error: "Method not allowed" });
   }
 
+  if (!isAllowedOrigin(req)) {
+    return sendJson(res, 403, { error: "Forbidden origin" });
+  }
+
+  const contentType = String((req.headers && req.headers["content-type"]) || "").toLowerCase();
+  if (!contentType.includes("application/json")) {
+    return sendJson(res, 415, { error: "Unsupported media type" });
+  }
+
+  const rl = checkRateLimit(req, "auth", 10, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    res.setHeader("Retry-After", String(rl.retryAfterSec));
+    return sendJson(res, 429, { error: "Too many login attempts. Please try again later." });
+  }
+
   if (!authCfg) {
     return sendJson(res, 503, {
       error: "SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are not configured on the server"
@@ -69,8 +89,8 @@ module.exports = async function handler(req, res) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const password = typeof body.password === "string" ? body.password : "";
 
-  if (!email || !password) {
-    return sendJson(res, 400, { error: "Email and password are required" });
+  if (!email || !password || email.length > 254 || password.length > 256 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return sendJson(res, 400, { error: "Valid email and password are required" });
   }
 
   try {

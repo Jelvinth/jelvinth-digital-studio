@@ -76,7 +76,8 @@ module.exports = async function handler(req, res) {
     if (!response.ok) {
       const errBody = await response.json().catch(() => ({}));
       const detail = errBody.code || errBody.message || `HTTP ${response.status}`;
-      return sendJson(res, 502, { error: `Failed to query analytics summary (${detail})` });
+      console.error("Analytics summary RPC error:", detail);
+      return sendJson(res, 502, { error: "Failed to query analytics summary" });
     }
 
     const summary = await response.json();
