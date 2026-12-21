@@ -67,4 +67,4 @@ jelvinth-digital-studio/
 
 ## Contact
 Phone / WhatsApp: +91-7012456529  
-Email: jelvinthlakshmanan@gmail.com
+Email: jelvinthlakshmanan99@gmail.com

@@ -1661,6 +1661,58 @@ h3 em {
   border-top: 1px solid var(--hairline);
 }
 
+.faq-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--hairline);
+  padding: 20px 14px;
+  border-radius: 10px;
+  transition: background .3s ease;
+}
+
+.faq-item:hover {
+  background: rgba(23, 27, 32, .55);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font: 600 19px var(--apple-display);
+  letter-spacing: -.015em;
+  color: var(--ivory);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 12px 0 2px;
+  max-width: 72ch;
+  color: var(--ash);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
 .process-step {
   display: grid;
   grid-template-columns: 70px 1fr 30px;
