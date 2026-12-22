@@ -114,6 +114,48 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    // Optional instant email notification via Resend (best-effort, never fails submission)
+    const resendKey = process.env.RESEND_API_KEY || "";
+    const notifyTo = process.env.ENQUIRY_NOTIFY_EMAIL || process.env.ANALYTICS_ADMIN_EMAIL || "";
+    const fromAddr = process.env.ENQUIRY_FROM_EMAIL || "Jelvinth Studio <onboarding@resend.dev>";
+    if (resendKey && notifyTo) {
+      const lines = [
+        `New project enquiry received on Jelvinth Digital Studio:`,
+        ``,
+        `Name: ${full_name}`,
+        `Email: ${email}`,
+        company ? `Company / Brand: ${company}` : null,
+        `Country: ${country}`,
+        `Project Type: ${project_type}`,
+        `Estimated Budget: ${budget}`,
+        `Timeline: ${timeline}`,
+        ``,
+        `Project Description:`,
+        description,
+        ``,
+        `View in dashboard: https://jelvinth-digital-studio.vercel.app/admin/analytics`
+      ].filter(line => line !== null);
+
+      try {
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            from: fromAddr,
+            to: [notifyTo],
+            reply_to: email,
+            subject: `New Enquiry: ${project_type} — ${full_name}`,
+            text: lines.join("\n")
+          })
+        });
+      } catch (_) {
+        // Ignore email errors so the saved enquiry still succeeds
+      }
+    }
+
     return sendJson(res, 201, {
       ok: true,
       message: "Thank you. Your project enquiry has been received—we'll respond within 1–2 business days."

@@ -330,6 +330,189 @@
     showGate("");
   });
 
+  // Enquiries tab & live status management
+  const viewTabs = document.querySelectorAll("[data-view]");
+  const analyticsView = document.querySelector("#analytics-view");
+  const enquiriesView = document.querySelector("#enquiries-view");
+  const rangeGroup = document.querySelector("#range-group");
+  const enquiriesList = document.querySelector("#enquiries-list");
+  const enquiriesEmpty = document.querySelector("#enquiries-empty");
+  const enquiriesCount = document.querySelector("#enquiries-count");
+  const refreshEnquiriesBtn = document.querySelector("#refresh-enquiries");
+
+  const updateEnquiryBadge = rows => {
+    if (!enquiriesCount) return;
+    const newCount = Array.isArray(rows) ? rows.filter(r => r.status === "new").length : 0;
+    enquiriesCount.textContent = String(newCount);
+    enquiriesCount.hidden = newCount === 0;
+  };
+
+  const renderEnquiries = rows => {
+    if (!enquiriesList || !enquiriesEmpty) return;
+    enquiriesList.textContent = "";
+    const list = Array.isArray(rows) ? rows : [];
+    updateEnquiryBadge(list);
+
+    if (list.length === 0) {
+      enquiriesEmpty.hidden = false;
+      return;
+    }
+    enquiriesEmpty.hidden = true;
+
+    list.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "enquiry-card";
+
+      const top = document.createElement("div");
+      top.className = "enquiry-card-top";
+
+      const left = document.createElement("div");
+      const nameEl = document.createElement("h3");
+      nameEl.className = "enquiry-name";
+      nameEl.textContent = item.full_name || "Unnamed";
+      left.appendChild(nameEl);
+
+      if (item.company) {
+        const compEl = document.createElement("p");
+        compEl.className = "enquiry-company";
+        compEl.textContent = item.company;
+        left.appendChild(compEl);
+      }
+
+      const right = document.createElement("div");
+      right.className = "enquiry-meta-right";
+
+      const dateEl = document.createElement("span");
+      dateEl.className = "enquiry-date";
+      try {
+        dateEl.textContent = new Date(item.created_at).toLocaleString("en-IN", {
+          day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+      } catch (_) {
+        dateEl.textContent = String(item.created_at || "").slice(0, 10);
+      }
+
+      const select = document.createElement("select");
+      select.className = "status-select";
+      select.setAttribute("aria-label", `Status for ${item.full_name || "enquiry"}`);
+      select.setAttribute("data-status", item.status || "new");
+      ["new", "contacted", "closed"].forEach(st => {
+        const opt = document.createElement("option");
+        opt.value = st;
+        opt.textContent = st;
+        if (st === (item.status || "new")) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener("change", async () => {
+        const nextStatus = select.value;
+        select.disabled = true;
+        try {
+          const patchRes = await fetch("/api/analytics/enquiries", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ id: item.id, status: nextStatus })
+          });
+          if (patchRes.ok) {
+            item.status = nextStatus;
+            select.setAttribute("data-status", nextStatus);
+            updateEnquiryBadge(list);
+          } else {
+            select.value = item.status || "new";
+          }
+        } catch (_) {
+          select.value = item.status || "new";
+        } finally {
+          select.disabled = false;
+        }
+      });
+
+      right.appendChild(dateEl);
+      right.appendChild(select);
+      top.appendChild(left);
+      top.appendChild(right);
+
+      const tags = document.createElement("div");
+      tags.className = "enquiry-tags";
+
+      const emailTag = document.createElement("span");
+      emailTag.className = "enquiry-tag";
+      const mailLink = document.createElement("a");
+      mailLink.href = `mailto:${encodeURIComponent(item.email || "").replace(/%40/g, "@")}`;
+      mailLink.textContent = item.email || "";
+      emailTag.appendChild(mailLink);
+      tags.appendChild(emailTag);
+
+      [item.country, item.project_type, item.budget, item.timeline].forEach(val => {
+        if (!val) return;
+        const t = document.createElement("span");
+        t.className = "enquiry-tag";
+        t.textContent = val;
+        tags.appendChild(t);
+      });
+
+      const desc = document.createElement("p");
+      desc.className = "enquiry-desc";
+      desc.textContent = item.description || "";
+
+      card.appendChild(top);
+      card.appendChild(tags);
+      card.appendChild(desc);
+      enquiriesList.appendChild(card);
+    });
+  };
+
+  const loadEnquiries = async () => {
+    dashError.hidden = true;
+    try {
+      const res = await fetch("/api/analytics/enquiries", {
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+      if (res.status === 401 || res.status === 403) {
+        const err = await res.json().catch(() => ({}));
+        showGate(res.status === 403 ? (err.error || "Not authorized as studio admin.") : "");
+        return;
+      }
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        dashError.textContent = err.error || "Unable to load enquiries right now.";
+        dashError.hidden = false;
+        return;
+      }
+      const data = await res.json();
+      renderEnquiries(data.enquiries || []);
+    } catch (_) {
+      dashError.textContent = "Network error while loading enquiries.";
+      dashError.hidden = false;
+    }
+  };
+
+  const switchView = view => {
+    const isEnq = view === "enquiries";
+    if (analyticsView) analyticsView.hidden = isEnq;
+    if (enquiriesView) enquiriesView.hidden = !isEnq;
+    if (rangeGroup) rangeGroup.hidden = isEnq;
+    viewTabs.forEach(tab => {
+      const active = tab.getAttribute("data-view") === view;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    if (isEnq) loadEnquiries();
+  };
+
+  viewTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const v = tab.getAttribute("data-view") || "analytics";
+      switchView(v);
+    });
+  });
+
+  if (refreshEnquiriesBtn) {
+    refreshEnquiriesBtn.addEventListener("click", loadEnquiries);
+  }
+
   const boot = async () => {
     try {
       const res = await fetch("/api/analytics/auth", { credentials: "same-origin", cache: "no-store" });
@@ -338,6 +521,7 @@
         if (data.authenticated) {
           showDashboard((data.user && data.user.email) || "");
           loadStats(currentRange);
+          loadEnquiries();
           return;
         }
         if (data.error) {
