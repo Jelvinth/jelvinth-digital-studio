@@ -1573,7 +1573,7 @@ h3 em {
 }
 
 .price-card li:before {
-  content: "＋";
+  content: "+";
   color: var(--gold);
   margin-right: 9px;
 }
@@ -1702,7 +1702,7 @@ h3 em {
 }
 
 .faq-item[open] summary::after {
-  content: "−";
+  content: "\2212";
 }
 
 .faq-item p {
