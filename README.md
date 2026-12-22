@@ -1,4 +1,4 @@
-# Jelvinth Lakshmanan — Independent Digital Studio
+# Jelvinth Digital Studio
 
 A responsive, zero-dependency static website built with HTML, CSS and vanilla JavaScript, paired with Vercel Serverless Functions and Supabase Postgres for first-party cookieless analytics and Supabase Auth.
 
@@ -19,7 +19,8 @@ jelvinth-digital-studio/
 ├── assets/
 │   ├── images/                 # Brand monograms, lockups and project screenshots
 │   ├── models/                 # Future 3D model assets (.gitkeep)
-│   └── favicon.svg             # Site favicon
+│   ├── favicon.png             # Site favicon (64x64)
+│   └── icon-192.png            # PWA / Apple touch icon (192x192)
 ├── cookie-policy/
 │   └── index.html              # /cookie-policy
 ├── css/
