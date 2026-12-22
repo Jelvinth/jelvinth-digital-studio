@@ -215,7 +215,7 @@
   const activeThemeLabel = document.querySelector("#active-theme-label");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const themeMetaMap = {
-    champagne: { label: "CHAMPAGNE", color: "#101112" },
+    champagne: { label: "CHAMPAGNE", color: "#080B0D" },
     aurora: { label: "AURORA", color: "#0c1418" },
     amber: { label: "AMBER", color: "#14100e" },
     cobalt: { label: "COBALT", color: "#0e1119" }
@@ -489,4 +489,175 @@
       });
     });
   }
+  // GA4 safe event helper (deduplicates form_start)
+  const trackEvent = (name, params) => {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, params || {});
+      }
+    } catch (_) {
+      // Never break UI if analytics is blocked
+    }
+  };
+
+  document.querySelectorAll("[data-track-event]").forEach(el => {
+    el.addEventListener("click", () => {
+      const eventName = el.getAttribute("data-track-event");
+      const label = el.getAttribute("data-track-label") || "";
+      if (eventName) trackEvent(eventName, { label });
+    });
+  });
+
+  // Prefill enquiry form from capability or package CTAs
+  const enquiryForm = document.querySelector("#enquiry-form");
+  const projectTypeSelect = document.querySelector("#project_type");
+  const budgetSelect = document.querySelector("#budget");
+
+  document.querySelectorAll("[data-prefill-type], [data-prefill-budget]").forEach(link => {
+    link.addEventListener("click", () => {
+      const pType = link.getAttribute("data-prefill-type");
+      const pBudget = link.getAttribute("data-prefill-budget");
+      if (pType && projectTypeSelect) projectTypeSelect.value = pType;
+      if (pBudget && budgetSelect) {
+        const match = Array.from(budgetSelect.options).find(opt => opt.value.startsWith(pBudget));
+        if (match) budgetSelect.value = match.value;
+      }
+    });
+  });
+
+  // Project Enquiry Form submission (/api/enquiry -> Supabase studio_enquiries)
+  // + live tailored WhatsApp message button
+  if (enquiryForm) {
+    const statusEl = document.querySelector("#form-status");
+    const submitBtn = document.querySelector("#enquiry-submit");
+    const whatsappBtn = document.querySelector("#enquiry-whatsapp");
+    let formStarted = false;
+
+    const readPayload = () => {
+      const fd = new FormData(enquiryForm);
+      return {
+        website_url: String(fd.get("website_url") || ""),
+        full_name: String(fd.get("full_name") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        company: String(fd.get("company") || "").trim(),
+        country: String(fd.get("country") || "").trim(),
+        project_type: String(fd.get("project_type") || ""),
+        budget: String(fd.get("budget") || ""),
+        timeline: String(fd.get("timeline") || ""),
+        description: String(fd.get("description") || "").trim(),
+        consent: fd.get("consent") === "on"
+      };
+    };
+
+    const buildWhatsAppMessage = p => {
+      const lines = ["Hi Jelvinth Digital Studio, I would like to discuss a project."];
+      const details = [];
+      if (p.full_name) details.push(`Name: ${p.full_name}`);
+      if (p.email) details.push(`Email: ${p.email}`);
+      if (p.company) details.push(`Company/Brand: ${p.company}`);
+      if (p.country) details.push(`Country: ${p.country}`);
+      if (p.project_type) details.push(`Project Type: ${p.project_type}`);
+      if (p.budget) details.push(`Estimated Budget: ${p.budget}`);
+      if (p.timeline) details.push(`Timeline: ${p.timeline}`);
+      if (details.length) {
+        lines.push("", ...details);
+      }
+      if (p.description) {
+        lines.push("", `Project Details: ${p.description}`);
+      }
+      return lines.join("\n");
+    };
+
+    const syncWhatsAppLink = () => {
+      if (!whatsappBtn) return;
+      const msg = buildWhatsAppMessage(readPayload());
+      whatsappBtn.setAttribute("href", `https://wa.me/917012456529?text=${encodeURIComponent(msg)}`);
+    };
+
+    enquiryForm.addEventListener("input", syncWhatsAppLink);
+    enquiryForm.addEventListener("change", syncWhatsAppLink);
+    document.querySelectorAll("[data-prefill-type], [data-prefill-budget]").forEach(link => {
+      link.addEventListener("click", () => window.setTimeout(syncWhatsAppLink, 0));
+    });
+    syncWhatsAppLink();
+
+    const showStatus = (message, kind) => {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.className = `form-status ${kind === "success" ? "is-success" : "is-error"}`;
+      statusEl.hidden = false;
+    };
+
+    enquiryForm.addEventListener("focusin", () => {
+      if (!formStarted) {
+        formStarted = true;
+        trackEvent("form_start", { form_id: "enquiry_form" });
+      }
+    }, { once: false });
+
+    enquiryForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (statusEl) statusEl.hidden = true;
+
+      const payload = readPayload();
+
+      if (!payload.consent) {
+        showStatus("Please agree to the Privacy Policy before submitting.", "error");
+        return;
+      }
+      if (payload.full_name.length < 2) {
+        showStatus("Please enter your full name.", "error");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
+        showStatus("Please enter a valid business email address.", "error");
+        return;
+      }
+      if (!payload.country || !payload.project_type || !payload.budget || !payload.timeline) {
+        showStatus("Please complete all required fields marked with *.", "error");
+        return;
+      }
+      if (payload.description.length < 15) {
+        showStatus("Please share a brief description of your project (at least 15 characters).", "error");
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending enquiry…";
+      }
+
+      try {
+        const res = await fetch("/api/enquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showStatus(data.error || "Could not submit your enquiry. Please email jelvinthlakshmanan99@gmail.com directly.", "error");
+          return;
+        }
+        trackEvent("form_submit", {
+          form_id: "enquiry_form",
+          project_type: payload.project_type,
+          budget: payload.budget
+        });
+        enquiryForm.reset();
+        formStarted = false;
+        showStatus(data.message || "Thank you. Your project enquiry has been received—we'll respond within 1–2 business days.", "success");
+      } catch (_) {
+        showStatus("Network error while sending enquiry. Please email jelvinthlakshmanan99@gmail.com or message us on WhatsApp.", "error");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Project Enquiry ";
+          const arrow = document.createElement("span");
+          arrow.textContent = "↗";
+          submitBtn.appendChild(arrow);
+        }
+      }
+    });
+  }
+
 })();
