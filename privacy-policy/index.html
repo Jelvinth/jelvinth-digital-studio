@@ -11,14 +11,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101112">
-  <meta name="description" content="Privacy Policy for Jelvinth Digital Studio. Learn about our cookieless first-party analytics, local storage, and your rights under India's DPDP Act and GDPR.">
+  <meta name="description" content="Privacy Policy for Jelvinth Digital Studio. Learn how project enquiries, first-party cookieless analytics, Google Analytics 4, and your privacy rights are handled.">
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy Policy — Jelvinth Digital Studio</title>
   <link rel="canonical" href="https://jelvinth-digital-studio.vercel.app/privacy-policy">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy Policy — Jelvinth Digital Studio">
-  <meta property="og:description" content="Privacy Policy for Jelvinth Digital Studio. Learn about our cookieless first-party analytics, local storage, and your rights under India's DPDP Act and GDPR.">
+  <meta property="og:description" content="Privacy Policy for Jelvinth Digital Studio. Learn how project enquiries, first-party cookieless analytics, Google Analytics 4, and your privacy rights are handled.">
   <meta property="og:url" content="https://jelvinth-digital-studio.vercel.app/privacy-policy">
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" sizes="64x64">
@@ -54,9 +54,9 @@
 
     <h2>2. Data We Collect</h2>
     <ul>
-      <li><strong>Project enquiry form:</strong> When you submit the enquiry form (<code>/api/enquiry</code>), we collect only the details needed to evaluate and respond to your request: full name, business email, optional company/brand, country, project type, estimated budget, expected timeline, and project description. Submissions are stored securely in <strong>Supabase Postgres</strong> (<code>studio_enquiries</code>, Row-Level Security enabled) and, if email alerts are enabled, forwarded to our studio inbox via <strong>Resend</strong>.</li>
+      <li><strong>Project enquiry form:</strong> When you submit the enquiry form, we collect only the details needed to evaluate and respond to your request: full name, business email, optional company/brand, country, project type, estimated budget, expected timeline, and project description. Submissions are stored securely in <strong>Supabase Postgres</strong> with Row-Level Security enabled and, if email alerts are enabled, forwarded to our studio inbox via <strong>Resend</strong>.</li>
       <li><strong>Direct inquiries (WhatsApp, Email, Phone):</strong> If you choose to contact us via email, phone, or WhatsApp, we process only the information you voluntarily share (such as your name, contact details, and project brief) to respond to your inquiry and prepare a proposal.</li>
-      <li><strong>First-party cookieless analytics:</strong> When you visit the public site, a lightweight script sends a non-personal page-view event to our own server endpoint (<code>/api/analytics/track</code>). It records:
+      <li><strong>First-party cookieless analytics:</strong> When you visit the public site, a lightweight script sends a non-personal page-view event to our own server endpoint. It records:
         <ul>
           <li>Page path (for example <code>/</code>)</li>
           <li>Referring domain (if any, excluding self-referrals)</li>
@@ -67,14 +67,14 @@
         </ul>
       </li>
       <li><strong>Google Analytics 4 (GA4):</strong> We use Google Analytics 4 (measurement ID <code>G-S5C0RJBSLY</code>) to measure aggregate traffic, page views, referral sources, and general device/region statistics. GA4 may set first-party cookies (such as <code>_ga</code> and <code>_ga_*</code>) and transmit usage events to Google. See our <a href="/cookie-policy">Cookie Policy</a> for details and opt-out options.</li>
-      <li><strong>Local browser preferences:</strong> Your theme, corner style, motion setting, display currency, and mini-game high score are saved only in your own browser's <code>localStorage</code>. See our <a href="/cookie-policy">Cookie Policy</a> for exact keys.</li>
+      <li><strong>Local browser preferences:</strong> Your theme, corner style, motion setting, and display currency are saved only in your own browser's <code>localStorage</code>. See our <a href="/cookie-policy">Cookie Policy</a> for exact keys.</li>
     </ul>
 
     <h2>3. How Data Is Stored &amp; Protected</h2>
     <ul>
       <li><strong>Hosting:</strong> Hosted on <strong>Vercel</strong>, which processes standard technical server logs (such as IP address and request metadata) to deliver the website securely over HTTPS.</li>
       <li><strong>Analytics database:</strong> Aggregated cookieless page-view records are stored in <strong>Supabase Postgres</strong> with Row-Level Security (RLS) enabled and access restricted strictly to the server-side service key.</li>
-      <li><strong>Admin access:</strong> Only the authenticated studio administrator can view analytics via <code>/admin/analytics</code> using Supabase Auth with an <code>HttpOnly; SameSite=Strict; Secure</code> session cookie.</li>
+      <li><strong>Admin access:</strong> Only the authenticated studio administrator can view analytics and enquiries using Supabase Auth with an <code>HttpOnly; SameSite=Strict; Secure</code> session cookie.</li>
       <li><strong>Retention:</strong> Analytics records are retained for up to <strong>12 months</strong> for traffic trend analysis. Inquiry emails/messages are retained only as long as needed for client communication, contracts, or tax/accounting compliance.</li>
     </ul>
 
