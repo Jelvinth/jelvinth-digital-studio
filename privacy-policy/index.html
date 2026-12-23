@@ -40,10 +40,10 @@
   <main class="legal-main" id="main-content">
     <p class="legal-eyebrow">LEGAL &amp; PRIVACY</p>
     <h1>Privacy <em>Policy</em></h1>
-    <p class="legal-updated"><strong>Effective date:</strong> December 19, 2026 · <strong>Last updated:</strong> December 22, 2026</p>
+    <p class="legal-updated"><strong>Effective date:</strong> December 19, 2026 · <strong>Last updated:</strong> December 23, 2026</p>
 
     <div class="legal-card">
-      <p><strong>Short summary:</strong> This public studio website has no contact forms, no advertising networks, and no social embeds. To understand site reach, we use a lightweight first-party cookieless page-view counter (no raw IP addresses stored) and <strong>Google Analytics 4 (GA4)</strong> for aggregate traffic measurement.</p>
+      <p><strong>Short summary:</strong> This studio website has no advertising networks or social embeds. We collect project details only when you voluntarily submit our enquiry form or message us directly. For traffic insights, we use a first-party cookieless page-view counter (no raw IP addresses stored) and <strong>Google Analytics 4 (GA4)</strong>.</p>
     </div>
 
     <h2>1. Who We Are (Data Fiduciary / Controller)</h2>
@@ -54,7 +54,7 @@
 
     <h2>2. Data We Collect</h2>
     <ul>
-      <li><strong>No public web forms:</strong> This site does not collect names, emails, or messages through on-site forms.</li>
+      <li><strong>Project enquiry form:</strong> When you submit the enquiry form (<code>/api/enquiry</code>), we collect only the details needed to evaluate and respond to your request: full name, business email, optional company/brand, country, project type, estimated budget, expected timeline, and project description. Submissions are stored securely in <strong>Supabase Postgres</strong> (<code>studio_enquiries</code>, Row-Level Security enabled) and, if email alerts are enabled, forwarded to our studio inbox via <strong>Resend</strong>.</li>
       <li><strong>Direct inquiries (WhatsApp, Email, Phone):</strong> If you choose to contact us via email, phone, or WhatsApp, we process only the information you voluntarily share (such as your name, contact details, and project brief) to respond to your inquiry and prepare a proposal.</li>
       <li><strong>First-party cookieless analytics:</strong> When you visit the public site, a lightweight script sends a non-personal page-view event to our own server endpoint (<code>/api/analytics/track</code>). It records:
         <ul>

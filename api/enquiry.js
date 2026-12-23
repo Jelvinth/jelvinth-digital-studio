@@ -3,6 +3,8 @@
 const {
   getSupabaseConfig,
   buildServiceHeaders,
+  isAllowedOrigin,
+  checkRateLimit,
   sanitizeString,
   readJsonBody,
   sendJson
@@ -32,6 +34,16 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return sendJson(res, 405, { error: "Method not allowed" });
+  }
+
+  if (!isAllowedOrigin(req)) {
+    return sendJson(res, 403, { error: "Forbidden origin." });
+  }
+
+  const rl = checkRateLimit(req, "enquiry", 5, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    res.setHeader("Retry-After", String(rl.retryAfterSec));
+    return sendJson(res, 429, { error: "Too many enquiries sent. Please try again later or message us on WhatsApp." });
   }
 
   let body;
@@ -107,10 +119,8 @@ module.exports = async function handler(req, res) {
     });
 
     if (!response.ok) {
-      const errBody = await response.json().catch(() => ({}));
-      const code = errBody.code ? ` (${errBody.code})` : "";
       return sendJson(res, 502, {
-        error: `Could not save enquiry right now${code}. Please email jelvinthlakshmanan99@gmail.com directly.`
+        error: "Could not save enquiry right now. Please email jelvinthlakshmanan99@gmail.com directly."
       });
     }
 

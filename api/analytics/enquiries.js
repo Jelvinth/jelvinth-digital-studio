@@ -3,6 +3,7 @@
 const {
   getSupabaseConfig,
   buildServiceHeaders,
+  isAllowedOrigin,
   verifyAdminRequest,
   readJsonBody,
   sendJson
@@ -33,9 +34,7 @@ module.exports = async function handler(req, res) {
       );
 
       if (!response.ok) {
-        const errBody = await response.json().catch(() => ({}));
-        const detail = errBody.code || errBody.message || `HTTP ${response.status}`;
-        return sendJson(res, 502, { error: `Failed to load enquiries (${detail})` });
+        return sendJson(res, 502, { error: "Failed to load enquiries right now." });
       }
 
       const enquiries = await response.json();
@@ -46,6 +45,10 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === "PATCH") {
+    if (!isAllowedOrigin(req)) {
+      return sendJson(res, 403, { error: "Forbidden origin" });
+    }
+
     let body;
     try {
       body = await readJsonBody(req, 1024);
