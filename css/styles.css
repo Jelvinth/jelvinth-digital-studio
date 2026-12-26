@@ -58,7 +58,7 @@
 :root[data-corners="crisp"] .hero-stage,
 :root[data-corners="crisp"] .stage-frame,
 :root[data-corners="crisp"] .price-card,
-:root[data-corners="crisp"] .device-desktop,
+:root[data-corners="crisp"] .laptop-lid,
 :root[data-corners="crisp"] .atelier-chip,
 :root[data-corners="crisp"] .game-shell,
 :root[data-corners="crisp"] .game-board {
@@ -504,7 +504,7 @@ h3 em {
 }
 
 .hero-stage::after,
-.device-desktop::after,
+.laptop-screen::before,
 .price-card::after {
   content: "";
   position: absolute;
@@ -518,7 +518,7 @@ h3 em {
 }
 
 .hero-stage:hover::after,
-.project-stage:hover .device-desktop::after,
+.project-stage:hover .laptop-screen::before,
 .price-card:hover::after {
   opacity: 1;
 }
@@ -1137,16 +1137,17 @@ h3 em {
   transition: transform .1s ease-out;
 }
 
+/* Realistic Space-Black Laptop Mockup */
 .device-desktop {
   position: relative;
-  width: 88%;
+  width: 90%;
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
-  background: #13161a;
-  border: 1px solid rgba(245, 242, 235, .14);
-  box-shadow: 0 34px 70px -20px rgba(0, 0, 0, .82), inset 0 1px 0 rgba(245, 242, 235, .12);
-  overflow: hidden;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
   transform: translateZ(16px);
 }
 
@@ -1154,34 +1155,49 @@ h3 em {
   margin-left: auto;
 }
 
-.device-chrome {
-  height: 28px;
-  padding: 0 12px;
-  background: #171B20;
-  border-bottom: 1px solid var(--hairline);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+.laptop-lid {
+  position: relative;
+  width: 93%;
+  padding: 10px 9px 11px;
+  border-radius: 16px 16px 5px 5px;
+  background: linear-gradient(155deg, #252930 0%, #0d0f12 38%, #090a0c 100%);
+  border: 1px solid rgba(255, 255, 255, .17);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    0 24px 54px -18px rgba(0, 0, 0, .86);
+  transform-style: preserve-3d;
 }
 
-.device-chrome span {
-  width: 7px;
-  height: 7px;
+.laptop-camera {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.5px;
+  height: 4.5px;
   border-radius: 50%;
-  background: rgba(245, 242, 235, .18);
-  flex-shrink: 0;
+  background: radial-gradient(circle at 38% 35%, #3d638d 0%, #0d1420 55%, #040507 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+  z-index: 3;
 }
 
-.device-chrome small {
-  margin-left: 8px;
-  font-size: 9px;
-  line-height: 1;
-  letter-spacing: .06em;
-  color: var(--ash);
-  white-space: nowrap;
+.laptop-screen {
+  position: relative;
+  width: 100%;
+  border-radius: 7px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  background: #0a0c0e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
+}
+
+.laptop-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(122deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .01) 34%, transparent 56%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .device-desktop img {
@@ -1194,48 +1210,155 @@ h3 em {
   background: #0f1114;
 }
 
+.laptop-base {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  margin-top: -1px;
+  border-radius: 2px 2px 11px 11px;
+  background: linear-gradient(180deg, #3c424c 0%, #1c2026 38%, #0f1115 72%, #242932 100%);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-top-color: rgba(255, 255, 255, .28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 18px 34px -8px rgba(0, 0, 0, .92),
+    0 4px 10px -2px rgba(0, 0, 0, .75);
+}
+
+.laptop-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14%;
+  height: 4px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #0b0d10 0%, #242931 100%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .1);
+}
+
+/* Realistic Titanium Smartphone Mockup */
 .device-mobile {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: -2%;
+  bottom: -6px;
   width: 26%;
   min-width: 112px;
-  max-width: 158px;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  border-radius: 22px;
-  background: linear-gradient(155deg, #2b323b 0%, #101112 100%);
-  border: 1px solid rgba(194, 165, 126, .38);
-  box-shadow: 0 28px 56px -12px rgba(0, 0, 0, .88), inset 0 1px 0 rgba(245, 242, 235, .2);
-  overflow: hidden;
-  transform: translateZ(52px);
+  max-width: 156px;
+  padding: 5px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #525761 0%, #1f2228 16%, #0b0c0e 48%, #262a31 82%, #595f6a 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .32),
+    0 32px 58px -12px rgba(0, 0, 0, .92),
+    0 10px 24px -6px rgba(0, 0, 0, .75);
+  overflow: visible;
+  transform: translateZ(56px);
 }
 
 .project-reverse .device-mobile {
-  left: 0;
+  left: -2%;
   right: auto;
 }
 
-.device-notch {
+.phone-hw {
+  position: absolute;
+  width: 2.5px;
+  background: linear-gradient(180deg, #4b5059 0%, #1f2228 50%, #464b54 100%);
+  pointer-events: none;
+}
+
+.phone-hw-action {
+  left: -2.5px;
+  top: 17%;
+  height: 7%;
+  border-radius: 2px 0 0 2px;
+}
+
+.phone-hw-vol-up {
+  left: -2.5px;
+  top: 27%;
+  height: 11%;
+  border-radius: 2px 0 0 2px;
+}
+
+.phone-hw-vol-down {
+  left: -2.5px;
+  top: 40.5%;
+  height: 11%;
+  border-radius: 2px 0 0 2px;
+}
+
+.phone-hw-power {
+  right: -2.5px;
+  top: 29%;
+  height: 14%;
+  border-radius: 0 2px 2px 0;
+}
+
+.phone-mockup-screen {
+  position: relative;
+  width: 100%;
+  border-radius: 21px;
+  overflow: hidden;
+  background: #08090b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+.phone-mockup-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(132deg, rgba(255, 255, 255, .08) 0%, transparent 32%, transparent 82%, rgba(255, 255, 255, .03) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.device-island {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 34%;
-  height: 6px;
+  height: 10px;
   border-radius: 999px;
-  background: #08090a;
-  margin: 2px auto 6px;
-  flex-shrink: 0;
+  background: #050506;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 3px;
+  z-index: 3;
+}
+
+.island-lens {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #3d638d 0%, #0e1624 58%, #040507 100%);
 }
 
 .device-mobile img {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 15px;
-  aspect-ratio: 9 / 20;
+  aspect-ratio: 9 / 19.5;
   object-fit: cover;
   object-position: center top;
   background: #0f1114;
+}
+
+.phone-mockup-home {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(244, 240, 231, .45);
+  z-index: 3;
 }
 
 .project-info {
@@ -2350,18 +2473,54 @@ h3 em {
   }
 
   .device-desktop {
-    width: 86%;
+    width: 90%;
+  }
+
+  .laptop-lid {
+    padding: 6px 6px 7px;
+    border-radius: 11px 11px 4px 4px;
+  }
+
+  .laptop-screen {
+    border-radius: 5px;
+  }
+
+  .laptop-base {
+    height: 7px;
+    border-radius: 1px 1px 7px 7px;
   }
 
   .device-mobile {
-    width: 30%;
-    min-width: 90px;
-    border-radius: 16px;
-    padding: 5px;
+    width: 28%;
+    min-width: 86px;
+    border-radius: 18px;
+    padding: 3.5px;
+    right: 0;
+    bottom: -4px;
   }
 
-  .device-mobile img {
-    border-radius: 11px;
+  .project-reverse .device-mobile {
+    left: 0;
+  }
+
+  .phone-mockup-screen {
+    border-radius: 14.5px;
+  }
+
+  .device-island {
+    top: 4.5px;
+    height: 7px;
+    padding-right: 2px;
+  }
+
+  .island-lens {
+    width: 3px;
+    height: 3px;
+  }
+
+  .phone-mockup-home {
+    bottom: 3.5px;
+    height: 2px;
   }
 
   .project-info h3 {
@@ -2464,7 +2623,7 @@ h3 em {
 
 @media (hover: none) {
   .hero-stage::after,
-  .device-desktop::after,
+  .laptop-screen::before,
   .price-card::after {
     display: none;
   }
